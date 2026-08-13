@@ -4,13 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>ALI GAMING</title>
+<title>ALI // GAMING SYSTEM</title>
 
 <style>
 
-/* =====================================================
+/* =========================================================
+   FUTURISTIC ALI GAMING WEBSITE
+   ========================================================= */
+
+
+/* =========================================================
    RESET
-===================================================== */
+   ========================================================= */
 
 * {
     margin: 0;
@@ -23,393 +28,1354 @@ html {
 }
 
 body {
-    background: #090909;
-    color: #f2f2f2;
-    font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(0, 255, 255, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(150, 0, 255, 0.12),
+            transparent 35%
+        ),
+        #030509;
+
+    color: #e8ffff;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    overflow-x: hidden;
 }
 
 
-/* =====================================================
-   HEADER
-===================================================== */
+/* =========================================================
+   VARIABLES
+   ========================================================= */
 
-header {
-    width: 100%;
-    padding: 20px;
-    background: #111;
-    border-bottom: 1px solid #292929;
-    text-align: center;
-}
+:root {
 
-.logo {
-    font-size: 28px;
-    font-weight: 900;
-    letter-spacing: 3px;
-    color: white;
-}
+    --cyan: #00f7ff;
 
-.logo span {
-    color: #ff1744;
-}
+    --cyan-dark: #00a9b0;
 
+    --purple: #a855ff;
 
-/* =====================================================
-   NAVIGATION
-===================================================== */
+    --pink: #ff1493;
 
-nav {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
+    --green: #00ff88;
 
-    padding: 12px;
+    --yellow: #ffe600;
 
-    background: #111;
+    --red: #ff3154;
 
-    border-bottom: 1px solid #292929;
-}
+    --bg: #030509;
 
-.nav-btn {
-    background: #1a1a1a;
+    --panel: rgba(5, 12, 19, 0.88);
 
-    color: #ddd;
+    --panel-light: rgba(10, 25, 35, 0.9);
 
-    border: 1px solid #303030;
+    --line: rgba(0, 247, 255, 0.22);
 
-    padding: 11px 18px;
+    --text: #e8ffff;
 
-    border-radius: 5px;
+    --muted: #66858b;
 
-    cursor: pointer;
-
-    font-size: 14px;
-
-    font-weight: bold;
-
-    transition: 0.2s;
-}
-
-.nav-btn:hover {
-    background: #252525;
-    color: white;
-}
-
-.nav-btn.active {
-    background: #ff1744;
-    border-color: #ff1744;
-    color: white;
 }
 
 
-/* =====================================================
-   MAIN
-===================================================== */
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
 
-main {
-    width: 100%;
-    max-width: 1100px;
+::-webkit-scrollbar {
+    width: 7px;
+}
 
-    margin: 0 auto;
+::-webkit-scrollbar-track {
+    background: #020407;
+}
 
-    padding: 35px 20px 80px;
+::-webkit-scrollbar-thumb {
+    background: var(--cyan);
 }
 
 
-/* =====================================================
-   SECTIONS
-===================================================== */
+/* =========================================================
+   BACKGROUND GRID
+   ========================================================= */
 
-.page {
-    display: none;
+body::before {
 
-    animation: fadeIn 0.2s ease;
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 247, 255, 0.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 247, 255, 0.045) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    pointer-events: none;
+
+    z-index: -5;
+
 }
 
-.page.active {
-    display: block;
+
+/* =========================================================
+   MOVING GRID
+   ========================================================= */
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    left: 0;
+
+    right: 0;
+
+    top: -100%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0, 247, 255, 0.06),
+            transparent
+        );
+
+    animation:
+        scan 7s linear infinite;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    opacity: .4;
+
 }
 
-@keyframes fadeIn {
+@keyframes scan {
 
     from {
-        opacity: 0;
-        transform: translateY(5px);
+        top: -100%;
     }
 
     to {
-        opacity: 1;
-        transform: translateY(0);
+        top: 100%;
     }
 
 }
 
 
-/* =====================================================
-   TITLES
-===================================================== */
+/* =========================================================
+   GLITCH TEXT
+   ========================================================= */
 
-h1 {
-    font-size: 32px;
+.glitch {
+
+    position: relative;
+
+    color: white;
+
+    text-shadow:
+        0 0 8px var(--cyan),
+        0 0 25px rgba(0,247,255,.5);
+
+}
+
+.glitch::before,
+.glitch::after {
+
+    content: attr(data-text);
+
+    position: absolute;
+
+    left: 0;
+
+    width: 100%;
+
+    overflow: hidden;
+
+}
+
+.glitch::before {
+
+    color: var(--pink);
+
+    transform: translate(2px, -1px);
+
+    clip-path:
+        inset(20% 0 65% 0);
+
+    animation:
+        glitch1 2.5s infinite;
+
+}
+
+.glitch::after {
+
+    color: var(--cyan);
+
+    transform: translate(-2px, 1px);
+
+    clip-path:
+        inset(60% 0 15% 0);
+
+    animation:
+        glitch2 2.5s infinite;
+
+}
+
+@keyframes glitch1 {
+
+    0%, 90%, 100% {
+        opacity: 0;
+    }
+
+    92% {
+        opacity: 1;
+    }
+
+    94% {
+        transform: translate(-5px, -2px);
+    }
+
+    96% {
+        transform: translate(4px, 2px);
+    }
+
+}
+
+@keyframes glitch2 {
+
+    0%, 88%, 100% {
+        opacity: 0;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    93% {
+        transform: translate(5px, 2px);
+    }
+
+    95% {
+        transform: translate(-4px, -1px);
+    }
+
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    background:
+        rgba(2, 6, 10, .92);
+
+    backdrop-filter:
+        blur(15px);
+
+    border-bottom:
+        1px solid var(--line);
+
+}
+
+
+/* =========================================================
+   HEADER TOP
+   ========================================================= */
+
+.header-main {
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding:
+        18px 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+
+}
+
+.logo-icon {
+
+    width: 38px;
+
+    height: 38px;
+
+    border:
+        1px solid var(--cyan);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: var(--cyan);
+
+    box-shadow:
+        inset 0 0 15px rgba(0,247,255,.15),
+        0 0 15px rgba(0,247,255,.2);
+
+}
+
+.logo-text {
+
+    font-size: 20px;
+
+}
+
+.logo-text span {
+
+    color: var(--cyan);
+
+}
+
+
+/* =========================================================
+   STATUS
+   ========================================================= */
+
+.status {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--green);
+
+    font-size: 11px;
+
+    letter-spacing: 1px;
+
+}
+
+.status-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 10px var(--green);
+
+    animation:
+        pulse 1.5s infinite;
+
+}
+
+@keyframes pulse {
+
+    50% {
+        opacity: .3;
+    }
+
+}
+
+
+/* =========================================================
+   NAVIGATION
+   ========================================================= */
+
+nav {
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    display: flex;
+
+    gap: 5px;
+
+    padding:
+        0 25px 12px;
+
+    overflow-x: auto;
+
+}
+
+.nav-btn {
+
+    position: relative;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    border: 1px solid transparent;
+
+    padding:
+        10px 17px;
+
+    cursor: pointer;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+
+    transition: .25s;
+
+}
+
+.nav-btn:hover {
+
+    color: var(--cyan);
+
+    border-color:
+        rgba(0,247,255,.25);
+
+    background:
+        rgba(0,247,255,.04);
+
+}
+
+.nav-btn.active {
+
+    color: #001114;
+
+    background: var(--cyan);
+
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 20px rgba(0,247,255,.25);
+
+}
+
+.nav-btn::before {
+
+    content: "//";
+
+    margin-right: 7px;
+
+    opacity: .5;
+
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+main {
+
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding:
+        35px 25px 80px;
+
+}
+
+
+/* =========================================================
+   PAGE SYSTEM
+   ========================================================= */
+
+.page {
+
+    display: none;
+
+    animation:
+        pageIn .35s ease;
+
+}
+
+.page.active {
+
+    display: block;
+
+}
+
+@keyframes pageIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(12px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =========================================================
+   HUD TITLE
+   ========================================================= */
+
+.page-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-end;
+
+    border-bottom:
+        1px solid var(--line);
+
+    padding-bottom: 18px;
+
+    margin-bottom: 25px;
+
+}
+
+.page-title h1 {
+
+    font-size: clamp(
+        28px,
+        5vw,
+        52px
+    );
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+}
+
+.page-title h1 span {
+
+    color: var(--cyan);
+
+}
+
+.page-code {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =========================================================
+   HUD PANEL
+   ========================================================= */
+
+.panel {
+
+    position: relative;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(10,24,32,.92),
+            rgba(3,8,13,.94)
+        );
+
+    border:
+        1px solid var(--line);
+
+    padding: 25px;
+
     margin-bottom: 20px;
+
 }
 
-h2 {
-    font-size: 22px;
-    margin-bottom: 15px;
+.panel::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: -1px;
+
+    left: -1px;
+
+    width: 35px;
+
+    height: 3px;
+
+    background: var(--cyan);
+
+    box-shadow:
+        0 0 10px var(--cyan);
+
 }
 
-h3 {
-    font-size: 17px;
-    margin-bottom: 8px;
+.panel::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -1px;
+
+    right: -1px;
+
+    width: 35px;
+
+    height: 3px;
+
+    background: var(--purple);
+
 }
 
-p {
-    color: #aaa;
-    line-height: 1.7;
+
+/* =========================================================
+   HOME HERO
+   ========================================================= */
+
+.hero {
+
+    min-height: 510px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.3fr .7fr;
+
+    gap: 25px;
+
+    align-items: stretch;
+
 }
 
 
-/* =====================================================
-   HOME
-===================================================== */
+/* =========================================================
+   HERO LEFT
+   ========================================================= */
 
-.home-box {
-    background: #111;
+.hero-main {
 
-    border: 1px solid #292929;
+    display: flex;
 
-    border-radius: 8px;
+    flex-direction: column;
 
-    padding: 35px;
+    justify-content: center;
+
+    padding: 45px;
+
+    background:
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(0,247,255,.09),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(10,25,32,.95),
+            rgba(3,8,13,.95)
+        );
+
+    border:
+        1px solid var(--line);
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.hero-main::before {
+
+    content: "SYSTEM ONLINE";
+
+    position: absolute;
+
+    top: 18px;
+
+    right: 20px;
+
+    color: var(--green);
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+}
+
+.hero-small {
+
+    color: var(--cyan);
+
+    font-size: 11px;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 18px;
+
+}
+
+.hero h1 {
+
+    font-size:
+        clamp(55px, 9vw, 110px);
+
+    line-height: .85;
+
+    letter-spacing: 8px;
 
     margin-bottom: 25px;
+
 }
 
-.home-title {
-    font-size: 42px;
+.hero h1 span {
 
-    font-weight: 900;
+    display: block;
 
-    margin-bottom: 12px;
+    color: var(--cyan);
+
 }
 
-.home-title span {
-    color: #ff1744;
+.hero-description {
+
+    max-width: 650px;
+
+    color: #77949a;
+
+    line-height: 1.8;
+
+    font-size: 14px;
+
 }
 
-.home-subtitle {
-    color: #888;
 
-    font-size: 18px;
+/* =========================================================
+   HERO BUTTONS
+   ========================================================= */
 
-    margin-bottom: 25px;
-}
+.hero-buttons {
 
-.home-buttons {
     display: flex;
 
     gap: 10px;
 
     flex-wrap: wrap;
+
+    margin-top: 30px;
+
 }
 
-.primary-btn {
-    background: #ff1744;
+.btn {
 
-    color: white;
+    padding:
+        13px 20px;
 
-    border: none;
+    font-family: inherit;
 
-    padding: 12px 20px;
-
-    border-radius: 5px;
-
-    cursor: pointer;
+    font-size: 11px;
 
     font-weight: bold;
-}
 
-.secondary-btn {
-    background: #1d1d1d;
-
-    color: white;
-
-    border: 1px solid #333;
-
-    padding: 12px 20px;
-
-    border-radius: 5px;
+    letter-spacing: 1px;
 
     cursor: pointer;
+
+    text-decoration: none;
+
+    display: inline-block;
+
+    transition: .2s;
+
+}
+
+.btn-primary {
+
+    color: #001114;
+
+    background: var(--cyan);
+
+    border: 1px solid var(--cyan);
+
+    box-shadow:
+        0 0 20px rgba(0,247,255,.18);
+
+}
+
+.btn-primary:hover {
+
+    box-shadow:
+        0 0 30px rgba(0,247,255,.45);
+
+    transform:
+        translateY(-2px);
+
+}
+
+.btn-outline {
+
+    color: var(--cyan);
+
+    background: transparent;
+
+    border:
+        1px solid var(--cyan);
+
+}
+
+.btn-outline:hover {
+
+    background:
+        rgba(0,247,255,.08);
+
 }
 
 
-/* =====================================================
-   QUICK STATS
-===================================================== */
+/* =========================================================
+   CYBER CORE
+   ========================================================= */
+
+.cyber-core {
+
+    border:
+        1px solid var(--line);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,247,255,.08),
+            transparent 55%
+        );
+
+}
+
+.core {
+
+    width: 220px;
+
+    height: 220px;
+
+    border:
+        1px solid rgba(0,247,255,.35);
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    animation:
+        rotate 18s linear infinite;
+
+}
+
+.core::before {
+
+    content: "";
+
+    width: 145px;
+
+    height: 145px;
+
+    border:
+        1px dashed var(--purple);
+
+    border-radius: 50%;
+
+}
+
+.core::after {
+
+    content: "ALI";
+
+    position: absolute;
+
+    font-size: 38px;
+
+    font-weight: bold;
+
+    color: var(--cyan);
+
+    text-shadow:
+        0 0 20px var(--cyan);
+
+}
+
+.core-dot {
+
+    position: absolute;
+
+    width: 10px;
+
+    height: 10px;
+
+    background: var(--pink);
+
+    box-shadow:
+        0 0 20px var(--pink);
+
+}
+
+.core-dot:nth-child(1) {
+    top: 5px;
+}
+
+.core-dot:nth-child(2) {
+    bottom: 10px;
+    right: 25px;
+}
+
+@keyframes rotate {
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   STATS
+   ========================================================= */
 
 .stats {
+
     display: grid;
 
     grid-template-columns:
         repeat(4, 1fr);
 
-    gap: 12px;
+    gap: 10px;
+
+    margin-top: 20px;
+
 }
 
 .stat {
-    background: #111;
 
-    border: 1px solid #292929;
+    background:
+        rgba(5,14,20,.85);
 
-    padding: 22px;
+    border:
+        1px solid var(--line);
 
-    border-radius: 7px;
+    padding: 20px;
 
-    text-align: center;
+    position: relative;
+
 }
 
 .stat-number {
+
     display: block;
 
-    color: #ff1744;
+    font-size: 27px;
 
-    font-size: 28px;
+    font-weight: bold;
 
-    font-weight: 900;
+    color: var(--cyan);
 
-    margin-bottom: 5px;
+    text-shadow:
+        0 0 12px rgba(0,247,255,.4);
+
 }
 
 .stat-label {
-    color: #888;
 
-    font-size: 13px;
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    letter-spacing: 1px;
+
 }
 
 
-/* =====================================================
-   SELECT
-===================================================== */
+/* =========================================================
+   SECTION INTRO
+   ========================================================= */
 
-select {
-    width: 100%;
+.section-intro {
 
-    max-width: 600px;
+    color: var(--muted);
 
-    background: #151515;
-
-    color: white;
-
-    border: 1px solid #333;
-
-    padding: 13px;
-
-    border-radius: 5px;
+    font-size: 12px;
 
     margin-bottom: 20px;
 
-    font-size: 15px;
-
-    outline: none;
-
-    cursor: pointer;
-}
-
-select:focus {
-    border-color: #ff1744;
 }
 
 
-/* =====================================================
-   GAME LIST
-===================================================== */
+/* =========================================================
+   GAME GRID
+   ========================================================= */
 
-.game-list {
+.game-grid {
+
     display: grid;
 
     grid-template-columns:
         repeat(3, 1fr);
 
-    gap: 15px;
+    gap: 12px;
 
-    margin-top: 20px;
 }
 
 .game-card {
-    background: #111;
 
-    border: 1px solid #292929;
+    position: relative;
 
-    border-radius: 7px;
+    min-height: 190px;
 
     padding: 22px;
 
     cursor: pointer;
 
-    transition: 0.2s;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(10,23,30,.95),
+            rgba(3,8,12,.95)
+        );
+
+    border:
+        1px solid var(--line);
+
+    overflow: hidden;
+
+    transition:
+        .25s;
+
 }
 
 .game-card:hover {
-    border-color: #ff1744;
 
-    background: #151515;
+    border-color: var(--cyan);
 
-    transform: translateY(-3px);
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 10px 30px
+        rgba(0,247,255,.08);
+
+}
+
+.game-number {
+
+    position: absolute;
+
+    top: 12px;
+
+    right: 15px;
+
+    font-size: 10px;
+
+    color: #28474d;
+
 }
 
 .game-icon {
-    font-size: 35px;
 
-    margin-bottom: 15px;
+    font-size: 38px;
+
+    margin-bottom: 20px;
+
+    filter:
+        drop-shadow(
+            0 0 8px
+            rgba(0,247,255,.3)
+        );
+
 }
 
 .game-card h3 {
-    margin-bottom: 5px;
+
+    font-size: 16px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 7px;
+
 }
 
 .game-card p {
-    font-size: 13px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+}
+
+.game-card .play {
+
+    position: absolute;
+
+    bottom: 18px;
+
+    right: 18px;
+
+    color: var(--cyan);
+
+    font-size: 10px;
+
 }
 
 
-/* =====================================================
-   GAME INFORMATION
-===================================================== */
+/* =========================================================
+   GAME DETAIL
+   ========================================================= */
 
-.game-info {
-    background: #111;
+.game-detail {
 
-    border: 1px solid #292929;
-
-    border-radius: 7px;
-
-    padding: 25px;
+    display: none;
 
     margin-top: 20px;
 
-    display: none;
+    border:
+        1px solid var(--cyan);
+
+    background:
+        rgba(0,247,255,.035);
+
+    padding: 25px;
+
 }
 
-.game-info.show {
+.game-detail.active {
+
     display: block;
+
+    animation:
+        pageIn .25s ease;
+
 }
 
-.game-info-header {
+.detail-top {
+
     display: flex;
 
     align-items: center;
 
-    gap: 15px;
+    gap: 18px;
 
-    margin-bottom: 20px;
 }
 
-.big-icon {
+.detail-icon {
+
+    width: 75px;
+
+    height: 75px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border:
+        1px solid var(--cyan);
+
+    font-size: 36px;
+
+    background:
+        rgba(0,247,255,.05);
+
+}
+
+.detail-title {
+
+    font-size: 25px;
+
+    margin-bottom: 6px;
+
+}
+
+.detail-subtitle {
+
+    color: var(--cyan);
+
+    font-size: 10px;
+
+}
+
+.detail-description {
+
+    color: #79939a;
+
+    line-height: 1.8;
+
+    font-size: 12px;
+
+    margin:
+        20px 0;
+
+}
+
+.tags {
+
+    display: flex;
+
+    gap: 7px;
+
+    flex-wrap: wrap;
+
+}
+
+.tag {
+
+    border:
+        1px solid rgba(0,247,255,.3);
+
+    padding:
+        6px 9px;
+
+    color: var(--cyan);
+
+    font-size: 9px;
+
+}
+
+
+/* =========================================================
+   HIGHLIGHTS
+   ========================================================= */
+
+.highlight-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+
+}
+
+.highlight {
+
+    border:
+        1px solid var(--line);
+
+    background: #050c11;
+
+    overflow: hidden;
+
+}
+
+.thumbnail {
+
+    height: 210px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0,247,255,.18),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #071d25,
+            #13051c
+        );
+
+}
+
+.thumbnail::before {
+
+    content: "▶";
+
     width: 65px;
+
     height: 65px;
 
     display: flex;
@@ -418,94 +1384,123 @@ select:focus {
 
     justify-content: center;
 
-    background: #1b1b1b;
+    border:
+        1px solid var(--cyan);
 
-    border: 1px solid #333;
+    color: var(--cyan);
 
-    border-radius: 6px;
+    font-size: 20px;
 
-    font-size: 32px;
+    box-shadow:
+        0 0 25px
+        rgba(0,247,255,.2);
+
 }
 
-.tags {
-    display: flex;
+.thumbnail-label {
 
-    flex-wrap: wrap;
+    position: absolute;
 
-    gap: 8px;
+    top: 12px;
 
-    margin: 15px 0;
+    left: 12px;
+
+    color: var(--cyan);
+
+    font-size: 9px;
+
 }
 
-.tag {
-    background: #1d1d1d;
+.highlight-content {
 
-    border: 1px solid #333;
+    padding: 18px;
 
-    padding: 6px 10px;
-
-    border-radius: 4px;
-
-    color: #aaa;
-
-    font-size: 12px;
 }
 
-.play-btn {
+.highlight-content h3 {
+
+    font-size: 14px;
+
+    margin-bottom: 7px;
+
+}
+
+.highlight-content p {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+}
+
+.watch {
+
     display: inline-block;
 
     margin-top: 15px;
 
-    background: #ff1744;
+    color: var(--cyan);
 
-    color: white;
+    border:
+        1px solid rgba(0,247,255,.3);
+
+    padding:
+        8px 12px;
 
     text-decoration: none;
 
-    padding: 11px 18px;
+    font-size: 9px;
 
-    border-radius: 4px;
-
-    font-weight: bold;
 }
 
-.play-btn:hover {
-    background: #e9002e;
+.watch:hover {
+
+    background:
+        rgba(0,247,255,.08);
+
 }
 
 
-/* =====================================================
-   HIGHLIGHTS
-===================================================== */
+/* =========================================================
+   ACHIEVEMENTS
+   ========================================================= */
 
-.highlight-list {
+.achievement-grid {
+
     display: grid;
 
     grid-template-columns:
         repeat(2, 1fr);
 
-    gap: 15px;
+    gap: 12px;
+
 }
 
-.highlight {
-    background: #111;
+.achievement {
 
-    border: 1px solid #292929;
+    display: flex;
 
-    border-radius: 7px;
+    gap: 17px;
 
-    overflow: hidden;
-}
+    align-items: center;
 
-.thumbnail {
-    height: 180px;
+    padding: 22px;
 
     background:
-        linear-gradient(
-            135deg,
-            #ff1744,
-            #5d0cff
-        );
+        rgba(5,13,19,.9);
+
+    border:
+        1px solid var(--line);
+
+}
+
+.achievement-icon {
+
+    min-width: 55px;
+
+    height: 55px;
 
     display: flex;
 
@@ -513,232 +1508,336 @@ select:focus {
 
     justify-content: center;
 
-    font-size: 50px;
+    border:
+        1px solid var(--purple);
+
+    font-size: 25px;
+
+    box-shadow:
+        inset 0 0 15px
+        rgba(168,85,255,.08);
+
 }
 
-.highlight-content {
-    padding: 18px;
-}
-
-.watch-btn {
-    display: inline-block;
-
-    margin-top: 12px;
-
-    color: white;
-
-    background: #222;
-
-    border: 1px solid #333;
-
-    text-decoration: none;
-
-    padding: 9px 14px;
-
-    border-radius: 4px;
+.achievement h3 {
 
     font-size: 13px;
+
+    margin-bottom: 5px;
+
 }
 
-.watch-btn:hover {
-    background: #ff1744;
-    border-color: #ff1744;
+.achievement p {
+
+    color: var(--muted);
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
 }
 
 
-/* =====================================================
-   ACHIEVEMENTS
-===================================================== */
+/* =========================================================
+   CONTACT
+   ========================================================= */
 
-.achievement-list {
+.contact-grid {
+
     display: grid;
 
     grid-template-columns:
-        repeat(2, 1fr);
+        1fr 1fr;
 
     gap: 15px;
+
 }
 
-.achievement {
-    background: #111;
+.contact-panel {
 
-    border: 1px solid #292929;
+    min-height: 240px;
 
-    padding: 25px;
-
-    border-radius: 7px;
-
-    display: flex;
-
-    gap: 18px;
-
-    align-items: center;
 }
 
-.achievement-icon {
-    font-size: 35px;
-}
+.socials {
 
-.achievement small {
-    color: #777;
-}
+    display: grid;
 
+    grid-template-columns:
+        1fr 1fr;
 
-/* =====================================================
-   CONTACT
-===================================================== */
-
-.contact-box {
-    background: #111;
-
-    border: 1px solid #292929;
-
-    padding: 30px;
-
-    border-radius: 7px;
-}
-
-.social-links {
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 10px;
+    gap: 8px;
 
     margin-top: 20px;
+
 }
 
 .social {
-    background: #1b1b1b;
 
-    border: 1px solid #333;
-
-    color: white;
+    padding: 14px;
 
     text-decoration: none;
 
-    padding: 12px 18px;
+    color: var(--text);
 
-    border-radius: 5px;
+    border:
+        1px solid var(--line);
+
+    font-size: 11px;
 
     transition: .2s;
+
 }
 
 .social:hover {
-    background: #ff1744;
 
-    border-color: #ff1744;
+    color: var(--cyan);
+
+    border-color: var(--cyan);
+
+    background:
+        rgba(0,247,255,.05);
+
 }
 
 
-/* =====================================================
+/* =========================================================
+   SYSTEM TERMINAL
+   ========================================================= */
+
+.terminal {
+
+    background:
+        #020608;
+
+    border:
+        1px solid #16343b;
+
+    padding: 18px;
+
+    color: #6dffbb;
+
+    font-size: 11px;
+
+    line-height: 2;
+
+}
+
+.terminal .cyan {
+
+    color: var(--cyan);
+
+}
+
+.terminal .purple {
+
+    color: var(--purple);
+
+}
+
+.cursor {
+
+    display: inline-block;
+
+    width: 7px;
+
+    height: 12px;
+
+    background: var(--green);
+
+    animation:
+        blink 1s infinite;
+
+}
+
+@keyframes blink {
+
+    50% {
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================================
    FOOTER
-===================================================== */
+   ========================================================= */
 
 footer {
+
+    border-top:
+        1px solid var(--line);
+
+    padding:
+        25px;
+
     text-align: center;
 
-    border-top: 1px solid #292929;
+    color: #46636a;
 
-    padding: 25px;
+    font-size: 9px;
 
-    color: #666;
+    letter-spacing: 2px;
 
-    background: #0c0c0c;
 }
 
 footer span {
-    color: #ff1744;
+
+    color: var(--cyan);
+
 }
 
 
-/* =====================================================
+/* =========================================================
    MOBILE
-===================================================== */
+   ========================================================= */
 
-@media (max-width: 800px) {
+@media (max-width: 900px) {
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .cyber-core {
+
+        min-height: 300px;
+
+    }
+
+    .game-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
 
     .stats {
+
         grid-template-columns:
             repeat(2, 1fr);
+
     }
 
-    .game-list {
-        grid-template-columns:
-            repeat(2, 1fr);
-    }
+    .contact-grid {
 
-    .highlight-list {
         grid-template-columns: 1fr;
-    }
 
-    .achievement-list {
-        grid-template-columns: 1fr;
     }
 
 }
 
-@media (max-width: 500px) {
 
-    header {
-        padding: 15px;
+@media (max-width: 600px) {
+
+    .header-main {
+
+        padding:
+            14px;
+
     }
 
-    .logo {
-        font-size: 21px;
+    .status {
+
+        display: none;
+
     }
 
     nav {
-        gap: 5px;
+
+        padding:
+            0 10px 10px;
+
     }
 
     .nav-btn {
-        padding: 9px 11px;
 
-        font-size: 12px;
+        padding:
+            9px 11px;
+
+        font-size: 9px;
+
     }
 
     main {
+
         padding:
             25px 12px 60px;
+
     }
 
-    .home-box {
-        padding: 25px 20px;
+    .hero-main {
+
+        padding:
+            30px 22px;
+
     }
 
-    .home-title {
-        font-size: 32px;
+    .hero h1 {
+
+        font-size: 55px;
+
+        letter-spacing: 4px;
+
+    }
+
+    .game-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .highlight-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .achievement-grid {
+
+        grid-template-columns: 1fr;
+
     }
 
     .stats {
-        grid-template-columns: 1fr 1fr;
+
+        grid-template-columns:
+            1fr 1fr;
+
     }
 
-    .game-list {
-        grid-template-columns: 1fr;
+    .page-title {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 8px;
+
     }
 
 }
 
 
-/* =====================================================
-   DARK GAMING GRID
-===================================================== */
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
 
-body {
-    background-image:
-        linear-gradient(
-            rgba(255,255,255,.015) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(255,255,255,.015) 1px,
-            transparent 1px
-        );
+@media (prefers-reduced-motion: reduce) {
 
-    background-size: 40px 40px;
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        animation-iteration-count: 1 !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
 }
 
 </style>
@@ -750,114 +1849,177 @@ body {
 
 <!-- =====================================================
      HEADER
-===================================================== -->
+     ===================================================== -->
 
 <header>
 
-    <div class="logo">
-        ALI <span>GAMING</span>
+    <div class="header-main">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                //
+            </div>
+
+            <div class="logo-text">
+                ALI <span>GAMING</span>
+            </div>
+
+        </div>
+
+
+        <div class="status">
+
+            <div class="status-dot"></div>
+
+            SYSTEM ONLINE
+
+        </div>
+
     </div>
+
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <button
+            class="nav-btn active"
+            onclick="showPage('home', this)"
+        >
+            HOME
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="showPage('games', this)"
+        >
+            GAMES
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="showPage('highlights', this)"
+        >
+            HIGHLIGHTS
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="showPage('achievements', this)"
+        >
+            ACHIEVEMENTS
+        </button>
+
+        <button
+            class="nav-btn"
+            onclick="showPage('contact', this)"
+        >
+            CONTACT
+        </button>
+
+    </nav>
 
 </header>
 
 
 <!-- =====================================================
-     NAVIGATION
-===================================================== -->
-
-<nav>
-
-    <button
-        class="nav-btn active"
-        onclick="showPage('home', this)"
-    >
-        Home
-    </button>
-
-    <button
-        class="nav-btn"
-        onclick="showPage('games', this)"
-    >
-        Games
-    </button>
-
-    <button
-        class="nav-btn"
-        onclick="showPage('highlights', this)"
-    >
-        Highlights
-    </button>
-
-    <button
-        class="nav-btn"
-        onclick="showPage('achievements', this)"
-    >
-        Achievements
-    </button>
-
-    <button
-        class="nav-btn"
-        onclick="showPage('contact', this)"
-    >
-        Contact
-    </button>
-
-</nav>
-
-
-<!-- =====================================================
      MAIN
-===================================================== -->
+     ===================================================== -->
 
 <main>
 
 
 <!-- =====================================================
      HOME
-===================================================== -->
+     ===================================================== -->
 
 <section
     id="home"
     class="page active"
 >
 
-    <div class="home-box">
 
-        <div class="home-title">
-            Welcome to
-            <span>ALI GAMING</span>
+    <div class="page-title">
+
+        <h1>
+            SYSTEM <span>HOME</span>
+        </h1>
+
+        <div class="page-code">
+            ALI-001 // ONLINE
         </div>
 
-        <div class="home-subtitle">
-            My personal gaming hub.
+    </div>
+
+
+    <div class="hero">
+
+
+        <!-- HERO LEFT -->
+
+        <div class="hero-main">
+
+            <div class="hero-small">
+                // PLAYER PROFILE INITIALIZED
+            </div>
+
+            <h1
+                class="glitch"
+                data-text="ALI"
+            >
+                ALI
+                <span>GAMING</span>
+            </h1>
+
+            <p class="hero-description">
+
+                Welcome to my personal gaming command center.
+                Explore my games, achievements, highlights
+                and everything happening inside my gaming world.
+
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="goToPage('games')"
+                >
+                    [ ENTER GAME DATABASE ]
+                </button>
+
+                <button
+                    class="btn btn-outline"
+                    onclick="goToPage('highlights')"
+                >
+                    [ VIEW HIGHLIGHTS ]
+                </button>
+
+            </div>
+
         </div>
 
-        <p>
-            Welcome to my gaming website.
-            Explore my favorite games, gaming
-            highlights, achievements and more.
-        </p>
 
-        <div class="home-buttons">
+        <!-- CYBER CORE -->
 
-            <button
-                class="primary-btn"
-                onclick="goToPage('games')"
-            >
-                Browse Games
-            </button>
+        <div class="cyber-core">
 
-            <button
-                class="secondary-btn"
-                onclick="goToPage('highlights')"
-            >
-                View Highlights
-            </button>
+            <div class="core">
+
+                <div class="core-dot"></div>
+
+                <div class="core-dot"></div>
+
+            </div>
 
         </div>
 
     </div>
 
+
+    <!-- STATS -->
 
     <div class="stats">
 
@@ -868,10 +2030,11 @@ body {
             </span>
 
             <span class="stat-label">
-                Games
+                GAMES PLAYED
             </span>
 
         </div>
+
 
         <div class="stat">
 
@@ -880,10 +2043,11 @@ body {
             </span>
 
             <span class="stat-label">
-                Hours Played
+                HOURS LOGGED
             </span>
 
         </div>
+
 
         <div class="stat">
 
@@ -892,10 +2056,11 @@ body {
             </span>
 
             <span class="stat-label">
-                Followers
+                FOLLOWERS
             </span>
 
         </div>
+
 
         <div class="stat">
 
@@ -904,273 +2069,358 @@ body {
             </span>
 
             <span class="stat-label">
-                Win Rate
+                WIN RATE
             </span>
 
         </div>
 
     </div>
+
 
 </section>
 
 
 <!-- =====================================================
      GAMES
-===================================================== -->
+     ===================================================== -->
 
 <section
     id="games"
     class="page"
 >
 
-    <h1>
-        Games
-    </h1>
 
-    <p>
-        Select a game to view information about it.
+    <div class="page-title">
+
+        <h1>
+            GAME <span>DATABASE</span>
+        </h1>
+
+        <div class="page-code">
+            DB-006
+        </div>
+
+    </div>
+
+
+    <p class="section-intro">
+        // SELECT A GAME TO ACCESS PLAYER DATA
     </p>
 
 
-    <div class="game-list">
+    <div class="game-grid">
 
+
+        <!-- COD -->
 
         <div
             class="game-card"
-            onclick="selectGame('Call of Duty')"
+            onclick="selectGame('cod')"
         >
+
+            <div class="game-number">
+                #001
+            </div>
 
             <div class="game-icon">
                 🔫
             </div>
 
             <h3>
-                Call of Duty
+                CALL OF DUTY
             </h3>
 
             <p>
-                FPS / Multiplayer
+                FPS // MULTIPLAYER
             </p>
+
+            <div class="play">
+                ACCESS →
+            </div>
 
         </div>
 
 
+        <!-- ELDEN RING -->
+
         <div
             class="game-card"
-            onclick="selectGame('Elden Ring')"
+            onclick="selectGame('elden')"
         >
+
+            <div class="game-number">
+                #002
+            </div>
 
             <div class="game-icon">
                 ⚔️
             </div>
 
             <h3>
-                Elden Ring
+                ELDEN RING
             </h3>
 
             <p>
-                Action RPG
+                ACTION RPG // OPEN WORLD
             </p>
+
+            <div class="play">
+                ACCESS →
+            </div>
 
         </div>
 
 
+        <!-- GOD OF WAR -->
+
         <div
             class="game-card"
-            onclick="selectGame('God of War')"
+            onclick="selectGame('gow')"
         >
+
+            <div class="game-number">
+                #003
+            </div>
 
             <div class="game-icon">
                 🪓
             </div>
 
             <h3>
-                God of War
+                GOD OF WAR
             </h3>
 
             <p>
-                Action Adventure
+                ACTION // ADVENTURE
             </p>
+
+            <div class="play">
+                ACCESS →
+            </div>
 
         </div>
 
 
+        <!-- RDR -->
+
         <div
             class="game-card"
-            onclick="selectGame('Red Dead Redemption 2')"
+            onclick="selectGame('rdr')"
         >
+
+            <div class="game-number">
+                #004
+            </div>
 
             <div class="game-icon">
                 🤠
             </div>
 
             <h3>
-                Red Dead Redemption 2
+                RED DEAD REDEMPTION 2
             </h3>
 
             <p>
-                Open World
+                OPEN WORLD // WESTERN
             </p>
+
+            <div class="play">
+                ACCESS →
+            </div>
 
         </div>
 
 
+        <!-- VALORANT -->
+
         <div
             class="game-card"
-            onclick="selectGame('Valorant')"
+            onclick="selectGame('valorant')"
         >
+
+            <div class="game-number">
+                #005
+            </div>
 
             <div class="game-icon">
                 🎯
             </div>
 
             <h3>
-                Valorant
+                VALORANT
             </h3>
 
             <p>
-                Tactical FPS
+                TACTICAL FPS // 5V5
             </p>
+
+            <div class="play">
+                ACCESS →
+            </div>
 
         </div>
 
 
+        <!-- MINECRAFT -->
+
         <div
             class="game-card"
-            onclick="selectGame('Minecraft')"
+            onclick="selectGame('minecraft')"
         >
+
+            <div class="game-number">
+                #006
+            </div>
 
             <div class="game-icon">
                 ⛏️
             </div>
 
             <h3>
-                Minecraft
+                MINECRAFT
             </h3>
 
             <p>
-                Sandbox / Survival
+                SANDBOX // SURVIVAL
             </p>
+
+            <div class="play">
+                ACCESS →
+            </div>
 
         </div>
 
     </div>
 
 
-    <!-- GAME DETAILS -->
+    <!-- GAME DETAIL -->
 
     <div
-        id="gameInfo"
-        class="game-info"
+        id="gameDetail"
+        class="game-detail"
     >
 
-        <div class="game-info-header">
+        <div class="detail-top">
 
             <div
-                id="bigIcon"
-                class="big-icon"
+                id="detailIcon"
+                class="detail-icon"
             >
                 🎮
             </div>
 
             <div>
 
-                <h2 id="gameTitle">
-                    Select a Game
-                </h2>
+                <div
+                    id="detailTitle"
+                    class="detail-title"
+                >
+                    GAME
+                </div>
 
-                <p id="gameGenre">
-                    --
-                </p>
+                <div
+                    id="detailSubtitle"
+                    class="detail-subtitle"
+                >
+                    DATABASE ENTRY
+                </div>
 
             </div>
 
         </div>
 
 
-        <div class="tags">
-
-            <span
-                id="gamePlatform"
-                class="tag"
-            >
-                Platform
-            </span>
-
-            <span
-                id="gameType"
-                class="tag"
-            >
-                Type
-            </span>
-
-        </div>
-
-
-        <p id="gameDescription">
-            Select one of the games above
-            to see more information.
+        <p
+            id="detailDescription"
+            class="detail-description"
+        >
+            Select a game.
         </p>
 
 
+        <div
+            id="detailTags"
+            class="tags"
+        >
+        </div>
+
+
+        <br>
+
+
         <a
-            id="gameLink"
+            id="detailLink"
             href="#"
             target="_blank"
-            rel="noopener noreferrer"
-            class="play-btn"
+            class="btn btn-primary"
         >
-            Visit Game
+            [ OPEN OFFICIAL SITE ]
         </a>
 
     </div>
+
 
 </section>
 
 
 <!-- =====================================================
      HIGHLIGHTS
-===================================================== -->
+     ===================================================== -->
 
 <section
     id="highlights"
     class="page"
 >
 
-    <h1>
-        Highlights
-    </h1>
 
-    <p>
-        Check out some of my favorite gaming moments.
+    <div class="page-title">
+
+        <h1>
+            COMBAT <span>LOGS</span>
+        </h1>
+
+        <div class="page-code">
+            REC-003
+        </div>
+
+    </div>
+
+
+    <p class="section-intro">
+        // RECENTLY RECORDED PLAYER MOMENTS
     </p>
 
 
-    <div class="highlight-list">
+    <div class="highlight-grid">
 
 
         <div class="highlight">
 
             <div class="thumbnail">
-                ▶
+
+                <div class="thumbnail-label">
+                    REC_001 // 02:48
+                </div>
+
             </div>
 
             <div class="highlight-content">
 
                 <h3>
-                    INSANE 28 KILLS
+                    INSANE 28 KILL MATCH
                 </h3>
 
                 <p>
-                    One of my best competitive matches.
+                    One of the most intense competitive
+                    matches in the archive.
                 </p>
 
                 <a
                     href="#"
-                    class="watch-btn"
+                    class="watch"
                     onclick="comingSoon(event)"
                 >
-                    Watch Video
+                    [ WATCH RECORDING ]
                 </a>
 
             </div>
@@ -1181,26 +2431,30 @@ body {
         <div class="highlight">
 
             <div class="thumbnail">
-                ▶
+
+                <div class="thumbnail-label">
+                    REC_002 // 04:21
+                </div>
+
             </div>
 
             <div class="highlight-content">
 
                 <h3>
-                    EPIC COMEBACK
+                    IMPOSSIBLE COMEBACK
                 </h3>
 
                 <p>
-                    We were losing badly...
-                    then everything changed.
+                    The team was almost eliminated.
+                    Then the match completely changed.
                 </p>
 
                 <a
                     href="#"
-                    class="watch-btn"
+                    class="watch"
                     onclick="comingSoon(event)"
                 >
-                    Watch Video
+                    [ WATCH RECORDING ]
                 </a>
 
             </div>
@@ -1211,7 +2465,45 @@ body {
         <div class="highlight">
 
             <div class="thumbnail">
-                ▶
+
+                <div class="thumbnail-label">
+                    REC_003 // 06:13
+                </div>
+
+            </div>
+
+            <div class="highlight-content">
+
+                <h3>
+                    PERFECT CLUTCH
+                </h3>
+
+                <p>
+                    One player. Multiple enemies.
+                    No room for mistakes.
+                </p>
+
+                <a
+                    href="#"
+                    class="watch"
+                    onclick="comingSoon(event)"
+                >
+                    [ WATCH RECORDING ]
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="highlight">
+
+            <div class="thumbnail">
+
+                <div class="thumbnail-label">
+                    REC_004 // 03:52
+                </div>
+
             </div>
 
             <div class="highlight-content">
@@ -1221,75 +2513,58 @@ body {
                 </h3>
 
                 <p>
-                    A collection of my favorite clips.
+                    A compilation of some of the
+                    best moments from the archive.
                 </p>
 
                 <a
                     href="#"
-                    class="watch-btn"
+                    class="watch"
                     onclick="comingSoon(event)"
                 >
-                    Watch Video
+                    [ WATCH RECORDING ]
                 </a>
 
             </div>
 
         </div>
 
-
-        <div class="highlight">
-
-            <div class="thumbnail">
-                ▶
-            </div>
-
-            <div class="highlight-content">
-
-                <h3>
-                    CLUTCH MOMENT
-                </h3>
-
-                <p>
-                    One player. One chance.
-                    One crazy finish.
-                </p>
-
-                <a
-                    href="#"
-                    class="watch-btn"
-                    onclick="comingSoon(event)"
-                >
-                    Watch Video
-                </a>
-
-            </div>
-
-        </div>
 
     </div>
+
 
 </section>
 
 
 <!-- =====================================================
      ACHIEVEMENTS
-===================================================== -->
+     ===================================================== -->
 
 <section
     id="achievements"
     class="page"
 >
 
-    <h1>
-        Achievements
-    </h1>
 
-    <p>
-        Some of my gaming milestones.
+    <div class="page-title">
+
+        <h1>
+            PLAYER <span>ACHIEVEMENTS</span>
+        </h1>
+
+        <div class="page-code">
+            ACH-004
+        </div>
+
+    </div>
+
+
+    <p class="section-intro">
+        // VERIFIED PLAYER MILESTONES
     </p>
 
 
-    <div class="achievement-list">
+    <div class="achievement-grid">
 
 
         <div class="achievement">
@@ -1301,16 +2576,12 @@ body {
             <div>
 
                 <h3>
-                    Champion
+                    CHAMPION
                 </h3>
 
                 <p>
-                    Won my first major tournament.
+                    Won a major competitive tournament.
                 </p>
-
-                <small>
-                    Achievement #001
-                </small>
 
             </div>
 
@@ -1326,16 +2597,12 @@ body {
             <div>
 
                 <h3>
-                    Speed Runner
+                    SPEED RUNNER
                 </h3>
 
                 <p>
                     Completed a game in record time.
                 </p>
-
-                <small>
-                    Achievement #002
-                </small>
 
             </div>
 
@@ -1351,16 +2618,13 @@ body {
             <div>
 
                 <h3>
-                    Boss Slayer
+                    BOSS SLAYER
                 </h3>
 
                 <p>
-                    Defeated some of gaming's toughest bosses.
+                    Defeated some of gaming's
+                    toughest bosses.
                 </p>
-
-                <small>
-                    Achievement #003
-                </small>
 
             </div>
 
@@ -1376,97 +2640,161 @@ body {
             <div>
 
                 <h3>
-                    Hardcore Gamer
+                    HARDCORE
                 </h3>
 
                 <p>
-                    Over 2,000 hours spent gaming.
+                    Logged more than 2,000 hours
+                    across multiple games.
                 </p>
-
-                <small>
-                    Achievement #004
-                </small>
 
             </div>
 
         </div>
 
+
     </div>
+
 
 </section>
 
 
 <!-- =====================================================
      CONTACT
-===================================================== -->
+     ===================================================== -->
 
 <section
     id="contact"
     class="page"
 >
 
-    <h1>
-        Contact
-    </h1>
 
-    <div class="contact-box">
+    <div class="page-title">
 
-        <h2>
-            Let's Connect
-        </h2>
+        <h1>
+            OPEN <span>CHANNEL</span>
+        </h1>
 
-        <p>
-            Want to play together, collaborate,
-            or just talk about games?
-            Find me on my social platforms.
-        </p>
-
-
-        <div class="social-links">
-
-            <a
-                href="#"
-                class="social"
-                onclick="socialComingSoon(event)"
-            >
-                YouTube
-            </a>
-
-            <a
-                href="#"
-                class="social"
-                onclick="socialComingSoon(event)"
-            >
-                Twitch
-            </a>
-
-            <a
-                href="#"
-                class="social"
-                onclick="socialComingSoon(event)"
-            >
-                Discord
-            </a>
-
-            <a
-                href="#"
-                class="social"
-                onclick="socialComingSoon(event)"
-            >
-                Instagram
-            </a>
-
-            <a
-                href="#"
-                class="social"
-                onclick="socialComingSoon(event)"
-            >
-                TikTok
-            </a>
-
+        <div class="page-code">
+            COM-005
         </div>
 
     </div>
+
+
+    <div class="contact-grid">
+
+
+        <div class="panel contact-panel">
+
+            <h2>
+                CONNECT WITH ALI
+            </h2>
+
+            <p>
+                Join the squad, follow the content,
+                or send a message.
+            </p>
+
+
+            <div class="socials">
+
+                <a
+                    href="#"
+                    class="social"
+                    onclick="socialAlert(event, 'YouTube')"
+                >
+                    YOUTUBE
+                </a>
+
+                <a
+                    href="#"
+                    class="social"
+                    onclick="socialAlert(event, 'Twitch')"
+                >
+                    TWITCH
+                </a>
+
+                <a
+                    href="#"
+                    class="social"
+                    onclick="socialAlert(event, 'Discord')"
+                >
+                    DISCORD
+                </a>
+
+                <a
+                    href="#"
+                    class="social"
+                    onclick="socialAlert(event, 'Instagram')"
+                >
+                    INSTAGRAM
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="panel contact-panel">
+
+            <h2>
+                SYSTEM TERMINAL
+            </h2>
+
+            <div class="terminal">
+
+                <div>
+                    <span class="cyan">
+                        user@ali
+                    </span>:~$
+                    connect gaming_network
+                </div>
+
+                <div>
+                    Establishing connection...
+                </div>
+
+                <div>
+                    Authentication:
+                    <span class="cyan">
+                        SUCCESS
+                    </span>
+                </div>
+
+                <div>
+                    Player:
+                    <span class="purple">
+                        ALI
+                    </span>
+                </div>
+
+                <div>
+                    Status:
+                    <span class="cyan">
+                        ONLINE
+                    </span>
+                </div>
+
+                <div>
+                    Network:
+                    <span class="cyan">
+                        SECURE
+                    </span>
+                </div>
+
+                <div>
+                    _
+                    <span class="cursor"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
 
 </section>
 
@@ -1476,28 +2804,23 @@ body {
 
 <!-- =====================================================
      FOOTER
-===================================================== -->
+     ===================================================== -->
 
 <footer>
 
-    © 2026
-    <span>ALI GAMING</span>
-    — All Rights Reserved.
+    ALI GAMING // SYSTEM VERSION 2.0 //
+    <span>ONLINE</span>
 
 </footer>
 
 
 <script>
 
-/* =====================================================
+/* =========================================================
    PAGE NAVIGATION
-===================================================== */
+   ========================================================= */
 
 function showPage(pageId, button) {
-
-    /*
-       Hide every page
-    */
 
     const pages =
         document.querySelectorAll(".page");
@@ -1509,10 +2832,6 @@ function showPage(pageId, button) {
     });
 
 
-    /*
-       Show selected page
-    */
-
     const selected =
         document.getElementById(pageId);
 
@@ -1522,10 +2841,6 @@ function showPage(pageId, button) {
 
     }
 
-
-    /*
-       Remove active navigation state
-    */
 
     const buttons =
         document.querySelectorAll(".nav-btn");
@@ -1537,10 +2852,6 @@ function showPage(pageId, button) {
     });
 
 
-    /*
-       Highlight selected button
-    */
-
     if (button) {
 
         button.classList.add("active");
@@ -1548,42 +2859,42 @@ function showPage(pageId, button) {
     }
 
 
-    /*
-       Scroll to top
-    */
-
     window.scrollTo({
+
         top: 0,
+
         behavior: "smooth"
+
     });
 
 }
 
 
-/* =====================================================
-   BUTTON NAVIGATION
-===================================================== */
+/* =========================================================
+   GO TO PAGE
+   ========================================================= */
 
 function goToPage(pageId) {
 
     const buttons =
         document.querySelectorAll(".nav-btn");
 
-    let matchingButton = null;
+    let selectedButton = null;
 
 
     buttons.forEach(function(button) {
 
-        const text =
+        const buttonText =
             button.textContent
             .trim()
             .toLowerCase();
 
         if (
-            text === pageId.toLowerCase()
+            buttonText ===
+            pageId.toLowerCase()
         ) {
 
-            matchingButton = button;
+            selectedButton = button;
 
         }
 
@@ -1592,32 +2903,40 @@ function goToPage(pageId) {
 
     showPage(
         pageId,
-        matchingButton
+        selectedButton
     );
 
 }
 
 
-/* =====================================================
+/* =========================================================
    GAME DATABASE
-===================================================== */
+   ========================================================= */
 
-const games = {
+const gameData = {
 
-    "Call of Duty": {
+    cod: {
 
-        icon: "🔫",
+        title:
+            "CALL OF DUTY",
 
-        genre: "FPS / Multiplayer",
+        icon:
+            "🔫",
 
-        platform:
-            "PC • PlayStation • Xbox",
-
-        type:
-            "Competitive Shooter",
+        subtitle:
+            "FPS // MULTIPLAYER",
 
         description:
-            "Fast-paced multiplayer combat with intense gunfights, competitive matches and large-scale battles.",
+            "Fast-paced competitive combat featuring intense multiplayer battles, tactical gameplay and large-scale warfare.",
+
+        tags: [
+            "FPS",
+            "MULTIPLAYER",
+            "COMPETITIVE",
+            "PC",
+            "PLAYSTATION",
+            "XBOX"
+        ],
 
         link:
             "https://www.callofduty.com/"
@@ -1625,20 +2944,28 @@ const games = {
     },
 
 
-    "Elden Ring": {
+    elden: {
 
-        icon: "⚔️",
+        title:
+            "ELDEN RING",
 
-        genre: "Action RPG",
+        icon:
+            "⚔️",
 
-        platform:
-            "PC • PlayStation • Xbox",
-
-        type:
-            "Open World RPG",
+        subtitle:
+            "ACTION RPG // OPEN WORLD",
 
         description:
-            "Explore a huge fantasy world, discover hidden areas, fight powerful enemies and become the Elden Lord.",
+            "Explore a massive fantasy world filled with dangerous enemies, powerful bosses, mysterious locations and legendary weapons.",
+
+        tags: [
+            "RPG",
+            "OPEN WORLD",
+            "SOULSLIKE",
+            "PC",
+            "PLAYSTATION",
+            "XBOX"
+        ],
 
         link:
             "https://en.bandainamcoent.eu/elden-ring/elden-ring"
@@ -1646,20 +2973,27 @@ const games = {
     },
 
 
-    "God of War": {
+    gow: {
 
-        icon: "🪓",
+        title:
+            "GOD OF WAR",
 
-        genre: "Action Adventure",
+        icon:
+            "🪓",
 
-        platform:
-            "PlayStation • PC",
-
-        type:
-            "Story Adventure",
+        subtitle:
+            "ACTION // ADVENTURE",
 
         description:
-            "Follow Kratos and Atreus through an epic journey filled with mythology, combat and unforgettable battles.",
+            "Follow Kratos and Atreus through a cinematic adventure inspired by Norse mythology.",
+
+        tags: [
+            "ACTION",
+            "STORY",
+            "ADVENTURE",
+            "PLAYSTATION",
+            "PC"
+        ],
 
         link:
             "https://www.playstation.com/en-us/games/god-of-war-ragnarok/"
@@ -1667,20 +3001,28 @@ const games = {
     },
 
 
-    "Red Dead Redemption 2": {
+    rdr: {
 
-        icon: "🤠",
+        title:
+            "RED DEAD REDEMPTION 2",
 
-        genre: "Open World",
+        icon:
+            "🤠",
 
-        platform:
-            "PC • PlayStation • Xbox",
-
-        type:
-            "Adventure",
+        subtitle:
+            "OPEN WORLD // WESTERN",
 
         description:
-            "Experience an enormous open-world western as an outlaw trying to survive in a changing world.",
+            "Experience an enormous open-world western adventure following Arthur Morgan and the Van der Linde gang.",
+
+        tags: [
+            "OPEN WORLD",
+            "WESTERN",
+            "STORY",
+            "PC",
+            "PLAYSTATION",
+            "XBOX"
+        ],
 
         link:
             "https://www.rockstargames.com/reddeadredemption2"
@@ -1688,20 +3030,27 @@ const games = {
     },
 
 
-    "Valorant": {
+    valorant: {
 
-        icon: "🎯",
+        title:
+            "VALORANT",
 
-        genre: "Tactical FPS",
+        icon:
+            "🎯",
 
-        platform:
-            "PC",
-
-        type:
-            "5v5 Competitive",
+        subtitle:
+            "TACTICAL FPS // 5V5",
 
         description:
-            "A tactical 5v5 shooter where precise gunplay combines with unique agent abilities.",
+            "A competitive tactical shooter combining precise gunplay with unique character abilities.",
+
+        tags: [
+            "FPS",
+            "TACTICAL",
+            "5V5",
+            "COMPETITIVE",
+            "PC"
+        ],
 
         link:
             "https://playvalorant.com/"
@@ -1709,20 +3058,28 @@ const games = {
     },
 
 
-    "Minecraft": {
+    minecraft: {
 
-        icon: "⛏️",
+        title:
+            "MINECRAFT",
 
-        genre: "Sandbox / Survival",
+        icon:
+            "⛏️",
 
-        platform:
-            "PC • Console • Mobile",
-
-        type:
-            "Sandbox",
+        subtitle:
+            "SANDBOX // SURVIVAL",
 
         description:
-            "Build, explore, survive and create almost anything you can imagine in a massive block-based world.",
+            "Build, explore, survive and create your own world in one of gaming's most flexible sandbox experiences.",
+
+        tags: [
+            "SANDBOX",
+            "SURVIVAL",
+            "BUILDING",
+            "PC",
+            "CONSOLE",
+            "MOBILE"
+        ],
 
         link:
             "https://www.minecraft.net/"
@@ -1732,15 +3089,14 @@ const games = {
 };
 
 
-/* =====================================================
+/* =========================================================
    SELECT GAME
-===================================================== */
+   ========================================================= */
 
-function selectGame(gameName) {
+function selectGame(gameId) {
 
     const game =
-        games[gameName];
-
+        gameData[gameId];
 
     if (!game) {
 
@@ -1749,62 +3105,73 @@ function selectGame(gameName) {
     }
 
 
-    document.getElementById(
-        "gameInfo"
-    ).classList.add("show");
+    const detail =
+        document.getElementById(
+            "gameDetail"
+        );
 
 
     document.getElementById(
-        "bigIcon"
+        "detailIcon"
     ).textContent =
         game.icon;
 
 
     document.getElementById(
-        "gameTitle"
+        "detailTitle"
     ).textContent =
-        gameName;
+        game.title;
 
 
     document.getElementById(
-        "gameGenre"
+        "detailSubtitle"
     ).textContent =
-        game.genre;
+        game.subtitle;
 
 
     document.getElementById(
-        "gamePlatform"
-    ).textContent =
-        game.platform;
-
-
-    document.getElementById(
-        "gameType"
-    ).textContent =
-        game.type;
-
-
-    document.getElementById(
-        "gameDescription"
+        "detailDescription"
     ).textContent =
         game.description;
 
 
     document.getElementById(
-        "gameLink"
+        "detailLink"
     ).href =
         game.link;
 
 
-    /*
-       Scroll to information
-    */
+    const tags =
+        document.getElementById(
+            "detailTags"
+        );
+
+
+    tags.innerHTML = "";
+
+
+    game.tags.forEach(function(tag) {
+
+        const element =
+            document.createElement("span");
+
+        element.className =
+            "tag";
+
+        element.textContent =
+            tag;
+
+        tags.appendChild(element);
+
+    });
+
+
+    detail.classList.add("active");
+
 
     setTimeout(function() {
 
-        document.getElementById(
-            "gameInfo"
-        ).scrollIntoView({
+        detail.scrollIntoView({
 
             behavior: "smooth",
 
@@ -1817,93 +3184,95 @@ function selectGame(gameName) {
 }
 
 
-/* =====================================================
+/* =========================================================
    HIGHLIGHT BUTTON
-===================================================== */
+   ========================================================= */
 
 function comingSoon(event) {
 
     event.preventDefault();
 
     alert(
-        "Your YouTube video will go here. Replace this button's # link with your video URL."
+        "VIDEO SYSTEM: Add your YouTube video URL to this button."
     );
 
 }
 
 
-/* =====================================================
+/* =========================================================
    SOCIAL BUTTON
-===================================================== */
+   ========================================================= */
 
-function socialComingSoon(event) {
+function socialAlert(event, platform) {
 
     event.preventDefault();
 
     alert(
-        "Add your social media URL to this button in the HTML."
+        platform +
+        " CHANNEL: Add your " +
+        platform +
+        " URL in the HTML."
     );
 
 }
 
 
-/* =====================================================
-   KEYBOARD SHORTCUTS
-===================================================== */
+/* =========================================================
+   KEYBOARD NAVIGATION
+   ========================================================= */
 
 document.addEventListener(
     "keydown",
     function(event) {
 
-        /*
-           1 = Home
-           2 = Games
-           3 = Highlights
-           4 = Achievements
-           5 = Contact
-        */
+        const key =
+            event.key;
 
-        if (
-            event.key === "1"
-        ) {
+        if (key === "1") {
 
             goToPage("home");
 
         }
 
-        if (
-            event.key === "2"
-        ) {
+        if (key === "2") {
 
             goToPage("games");
 
         }
 
-        if (
-            event.key === "3"
-        ) {
+        if (key === "3") {
 
             goToPage("highlights");
 
         }
 
-        if (
-            event.key === "4"
-        ) {
+        if (key === "4") {
 
             goToPage("achievements");
 
         }
 
-        if (
-            event.key === "5"
-        ) {
+        if (key === "5") {
 
             goToPage("contact");
 
         }
 
     }
+);
+
+
+/* =========================================================
+   CONSOLE MESSAGE
+   ========================================================= */
+
+console.log(
+    "%cALI GAMING SYSTEM ONLINE",
+    "color:#00f7ff;font-size:20px;font-weight:bold;"
+);
+
+console.log(
+    "Keyboard shortcuts: 1-5"
 );
 
 </script>
